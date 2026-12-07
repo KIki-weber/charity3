@@ -1,0 +1,12 @@
+planning what it look like the system when it is creating a page payment 
+A hooking on what company have been doing and then let them create a payment direct on what they waana hooked 
+and select number which they wanna to donate and then and also add a post which allow to create a funderising challenge for 
+a person who needs help and support this allow the user to create on what the event customized to add a fund 
+and 
+
+on progress to donate to the system the form be contained inputs like email, phone so as to send 
+a documented payment receipt with organization logo and this thing will be in whatsapp or direct to email of the users 
+
+
+
+

@@ -1,3 +1,4 @@
+import { Pencil, Plus, Save, Trash2 } from 'lucide-react';
 import { getAdminMediaPreview, normalizeMediaValues } from '../../utils/adminMedia';
 
 export default function ProgramsAdminPage({ items = [], formData, setFormData, onSave, onEdit, onDelete, token, saving }) {
@@ -41,9 +42,10 @@ export default function ProgramsAdminPage({ items = [], formData, setFormData, o
 
   return (
     <div className="admin-panel panel-box">
-      <h3>Programs</h3>
+      <h3><span className="admin-panel-heading-icon"><Plus size={18} aria-hidden="true" /></span>Programs <span className="admin-post-count">{items.length} posts</span></h3>
 
       <div className="admin-list-block">
+        <div className="admin-list-heading"><span>Latest posts</span><span>{items.length} total</span></div>
         {items.length === 0 ? (
           <div className="empty-state">No programs added yet.</div>
         ) : (
@@ -63,8 +65,8 @@ export default function ProgramsAdminPage({ items = [], formData, setFormData, o
                   </div>
                 </div>
                 <div className="admin-item-actions">
-                  <button type="button" onClick={() => onEdit?.(program)}>Edit</button>
-                  <button type="button" className="danger" onClick={() => onDelete?.(program.id, token)}>Delete</button>
+                  <button type="button" className="admin-action-button edit-action" aria-label={`Edit ${program.programName || 'program'}`} title="Edit post" onClick={() => onEdit?.(program)}><Pencil size={15} aria-hidden="true" /><span>Edit</span></button>
+                  <button type="button" className="admin-action-button delete-action" aria-label={`Delete ${program.programName || 'program'}`} title="Delete post" onClick={() => onDelete?.(program.id, token)}><Trash2 size={15} aria-hidden="true" /><span>Delete</span></button>
                 </div>
               </div>
             );
@@ -72,6 +74,7 @@ export default function ProgramsAdminPage({ items = [], formData, setFormData, o
         )}
       </div>
 
+      <div className="admin-form-heading"><div><span className="admin-form-eyebrow">{isEditing ? 'Update existing content' : 'Create content'}</span><h4>{isEditing ? 'Edit program' : 'Add a program'}</h4></div></div>
       <div className="admin-form-grid">
         <input value={formData.programName || ''} onChange={(e) => setFormData({ ...formData, programName: e.target.value })} placeholder="Program name" />
         <input value={formData.communityLocation || ''} onChange={(e) => setFormData({ ...formData, communityLocation: e.target.value })} placeholder="Location" />
@@ -119,8 +122,8 @@ export default function ProgramsAdminPage({ items = [], formData, setFormData, o
         </div>
       )}
 
-      <button type="button" className="primary-btn" onClick={onSave} disabled={saving}>
-        {saving ? 'Saving...' : isEditing ? 'Update program' : 'Save program'}
+      <button type="button" className="primary-btn admin-save-button" onClick={onSave} disabled={saving}>
+        <Save size={17} aria-hidden="true" />{saving ? 'Saving...' : isEditing ? 'Update program' : 'Save program'}
       </button>
     </div>
   );

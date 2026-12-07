@@ -18,6 +18,9 @@ export const toApiUrl = (value = '') => {
       ? normalizedValue
       : `/${normalizedValue}`;
 
-  const baseUrl = BACKEND_BASE_URL ? BACKEND_BASE_URL.replace(/\/+$/, '') : '';
+  const inferredBackendUrl = /^https?:\/\//i.test(API_BASE_URL)
+    ? API_BASE_URL.replace(/\/api\/?$/i, '').replace(/\/+$/, '')
+    : '';
+  const baseUrl = (BACKEND_BASE_URL || inferredBackendUrl).replace(/\/+$/, '');
   return baseUrl ? `${baseUrl}${publicPath}` : publicPath;
 };

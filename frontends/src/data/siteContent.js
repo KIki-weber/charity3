@@ -102,7 +102,7 @@ export const siteContent = {
     contact: {
       title: 'Contact us',
       intro: 'We welcome partnership, support, and collaboration opportunities.',
-      email: 'info@peaceandlove.org',
+      email: 'pldevelopmentorg@gmail.com',
       phone: ['+251 911 000 000', '+251 922 000 000', '+251 933 000 000'],
       address: 'Addis Ababa, Ethiopia',
       formTitle: 'Send us a message',
@@ -137,7 +137,7 @@ export const siteContent = {
       donate: 'ለጋሽ'
     },
     home: {
-      eyebrow: 'ፐስ እና ሎቭ የልማት ድርጅት',
+      eyebrow: 'selam እና fikr የልማት ድርጅት',
       title: 'ለሰላም፣ ክብር እና ዕድል የሚያተኩር የሰብ ማዕከል ልማት።',
       description: 'ተጋላጭ ማህበረሰቦችን በሰብዓዊ እርዳታ፣ ጤና፣ ወጣቶችና ሴቶች ማበረታታት፣ ትምህርት፣ ሰላም ግንባታ እና ኢኮኖሚያዊ ማስተካከያ ያጠናክራሉ።',
       primaryAction: 'ተግባራችንን ድጋፍ ያድርጉ',
@@ -224,7 +224,7 @@ export const siteContent = {
     contact: {
       title: 'አግኙን',
       intro: 'ለትብብር፣ ለድጋፍ እና ለተግባራችን ዕቅድ እንጠብቃለን።',
-      email: 'info@peaceandlove.org',
+      email: 'pldevelopmentorg@gmail.com',
       phone: ['+251 911 000 000', '+251 922 000 000', '+251 933 000 000'],
       address: 'አዲስ አበባ፣ ኢትዮጵያ',
       formTitle: 'መልእክት ይላኩልን',
@@ -235,7 +235,7 @@ export const siteContent = {
       { name: 'LinkedIn', href: 'https://linkedin.com' },
       { name: 'Instagram', href: 'https://instagram.com' }
     ],
-    footer: 'ፐስ እና ሎቭ የልማት ድርጅት © 2026',
+    footer: 'selam እና fikr የልማት ድርጅት © 2026',
     admin: {
       loginTitle: 'የአስተዳደር መዳረሻ',
       loginText: 'ፕሮግራሞች፣ ፕሮጀክቶች እና አስተዳደራዊ መረጃዎችን ያስተዳድሩ።'
@@ -346,7 +346,7 @@ export const siteContent = {
     contact: {
       title: 'ኣግኡን',
       intro: 'ለትብብር፣ ለድጋፍ እና ንፕሮጀክት ኢትዮጵያ ንኹሉ ኣውዳለን።',
-      email: 'info@peaceandlove.org',
+      email: 'pldevelopmentorg@gmail.com',
       phone: ['+251 911 000 000', '+251 922 000 000', '+251 933 000 000'],
       address: 'ኣዲስ ኣበባ፣ ኢትዮጵያ',
       formTitle: 'መልእክት ላኽን',
@@ -468,7 +468,7 @@ siteContent.om = {
   contact: {
     title: 'Nu qunnamaa',
     intro: 'Michummaa, deeggarsaafi carraa waliin hojjechuu simanna.',
-    email: 'info@peaceandlove.org',
+    email: 'pldevelopmentorg@gmail.com',
     phone: ['+251 911 000 000', '+251 922 000 000', '+251 933 000 000'],
     address: 'Finfinnee, Itoophiyaa',
     formTitle: 'Ergaa nuuf ergaa',

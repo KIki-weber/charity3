@@ -1,5 +1,14 @@
-import { useEffect, useMemo, useState } from 'react';
+import { Suspense, lazy, useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import {
+  BadgeCheck,
+  BriefcaseBusiness,
+  ExternalLink,
+  HeartHandshake,
+  IdCard,
+  LogOut,
+  UsersRound,
+} from 'lucide-react';
 
 import AdminNavigation from './AdminNavigation';
 import ProgramsAdminPage from './pages/ProgramsAdminPage';
@@ -8,6 +17,7 @@ import ImpactAdminPage from './pages/ImpactAdminPage';
 import TeamAdminPage from './pages/TeamAdminPage';
 import CertificatesAdminPage from './pages/CertificatesAdminPage';
 import DigitalMemberIdsAdminPage from './pages/DigitalMemberIdsAdminPage';
+import { hasFileSelection, toMultipartFormData } from '../utils/multipartFormData';
 import {
   createCertificate,
   createDigitalMemberId,
@@ -35,6 +45,8 @@ import {
   updateProject,
   updateTeamMember,
 } from '../services/backendApi';
+
+const AdminContentChart = lazy(() => import('./AdminContentChart'));
 
 const emptyProgram = {
   programName: '',
@@ -95,21 +107,12 @@ const emptyCertificate = {
 
 const emptyDigitalId = {
   memberId: '',
-  fullName: '',
-  photo: '',
-  photos: [],
-  video: '',
-  file: '',
-  country: '',
-  issueDate: '',
-  expiryDate: '',
-  membershipType: '',
   title: '',
   department: '',
+  membershipType: '',
   organizationName: '',
-  email: '',
-  phone: '',
-  address: '',
+  issueDate: '',
+  expiryDate: '',
   status: 'active',
 };
 
@@ -140,17 +143,18 @@ export default function AdminDashboardPage() {
 
   const dashboardStats = useMemo(
     () => [
-      { title: 'Programs', count: programs.length },
-      { title: 'Projects', count: projects.length },
-      { title: 'Impact stories', count: impacts.length },
-      { title: 'Team members', count: teamMembers.length },
-      { title: 'Certificates', count: certificates.length },
-      { title: 'Digital IDs', count: digitalIds.length },
+      { title: 'Programs', count: programs.length, Icon: BriefcaseBusiness, color: 'teal' },
+      { title: 'Projects', count: projects.length, Icon: BriefcaseBusiness, color: 'blue' },
+      { title: 'Impact stories', count: impacts.length, Icon: HeartHandshake, color: 'coral' },
+      { title: 'Team members', count: teamMembers.length, Icon: UsersRound, color: 'violet' },
+      { title: 'Certificates', count: certificates.length, Icon: BadgeCheck, color: 'amber' },
+      { title: 'Digital IDs', count: digitalIds.length, Icon: IdCard, color: 'sky' },
     ],
     [certificates.length, digitalIds.length, impacts.length, programs.length, projects.length, teamMembers.length]
   );
 
   const sortByNewest = (items = []) => [...items].sort((a, b) => Number(b.id ?? 0) - Number(a.id ?? 0));
+  const chartData = dashboardStats.map(({ title, count, color }) => ({ name: title, count, color }));
 
   const fetchDashboardData = async () => {
     try {
@@ -161,7 +165,7 @@ export default function AdminDashboardPage() {
           getImpacts(),
           getTeamMembers(),
           getCertificates(),
-          getDigitalMemberIds(),
+          getDigitalMemberIds(token),
         ]);
 
       setPrograms(sortByNewest(programResponse.data || []));
@@ -206,54 +210,6 @@ export default function AdminDashboardPage() {
     }
   }, [activeSection]);
 
-  const hasFileSelection = (values) => {
-    if (!values) {
-      return false;
-    }
-
-    return Object.values(values).some((value) => value instanceof File || (Array.isArray(value) && value.some((item) => item instanceof File)));
-  };
-
-  const toFormData = (values) => {
-    const formData = new FormData();
-
-    Object.entries(values || {}).forEach(([key, value]) => {
-      if (value === null || value === undefined || (value === '' && key !== 'phone')) {
-        return;
-      }
-
-      if (Array.isArray(value)) {
-        if (value.length === 0) {
-          formData.append(key, '[]');
-          return;
-        }
-
-        value.forEach((entry) => {
-          if (entry === null || entry === undefined || entry === '') {
-            return;
-          }
-
-          if (entry instanceof File) {
-            formData.append(key, entry);
-            return;
-          }
-
-          formData.append(key, typeof entry === 'object' ? JSON.stringify(entry) : String(entry));
-        });
-        return;
-      }
-
-      if (value instanceof File) {
-        formData.append(key, typeof value === 'object' ? JSON.stringify(value) : value);
-        return;
-      }
-
-      formData.append(key, value);
-    });
-
-    return formData;
-  };
-
   const handleSaveItem = async (saveFn, payload, label) => {
     if (!token) {
       navigate('/admin');
@@ -263,13 +219,16 @@ export default function AdminDashboardPage() {
     const itemId = payload?.id ?? null;
     const sanitizedPayload = { ...payload };
     delete sanitizedPayload.id;
+    delete sanitizedPayload.member;
 
     setSaving(true);
     setError('');
     setSuccess('');
 
     try {
-      const requestPayload = hasFileSelection(sanitizedPayload) ? toFormData(sanitizedPayload) : sanitizedPayload;
+      const requestPayload = hasFileSelection(sanitizedPayload)
+        ? toMultipartFormData(sanitizedPayload)
+        : sanitizedPayload;
 
       if (itemId) {
         await saveFn(itemId, requestPayload, token);
@@ -286,10 +245,19 @@ export default function AdminDashboardPage() {
       setCertificateForm(emptyCertificate);
       setDigitalIdForm(emptyDigitalId);
     } catch (submitError) {
-      setError(submitError.response?.data?.message || `Failed to save ${label.toLowerCase()}.`);
+      const responseError = submitError.response?.data?.error;
+      setError([
+        submitError.response?.data?.message || `Failed to save ${label.toLowerCase()}.`,
+        responseError,
+      ].filter(Boolean).join(': '));
     } finally {
       setSaving(false);
     }
+  };
+
+  const handleLogout = () => {
+    localStorage.removeItem('adminToken');
+    navigate('/admin', { replace: true });
   };
 
   const sections = {
@@ -356,6 +324,7 @@ export default function AdminDashboardPage() {
     digitalIds: (
       <DigitalMemberIdsAdminPage
         items={digitalIds}
+        teamMembers={teamMembers}
         formData={digitalIdForm}
         setFormData={setDigitalIdForm}
         onSave={() => handleSaveItem(digitalIdForm.id ? updateDigitalMemberId : createDigitalMemberId, digitalIdForm, 'Digital ID')}
@@ -372,16 +341,22 @@ export default function AdminDashboardPage() {
   }
 
   return (
-    <section className="section-block admin-shell">
+    <section className="section-block admin-shell admin-dashboard">
       <div className="admin-header">
         <div>
-          <span className="kicker">Dashboard</span>
+          <span className="kicker">Workspace overview</span>
           <h1>Admin Control Panel</h1>
-          {admin && <p>Welcome, {admin.name}</p>}
+          {admin && <p className="admin-welcome">Welcome back, {admin.name}</p>}
         </div>
         <div className="admin-header-actions">
-          <Link to="/" className="secondary-btn">Back to website</Link>
-          <button type="button" className="secondary-btn" onClick={() => { localStorage.removeItem('adminToken'); navigate('/admin'); }}>Logout</button>
+          <Link to="/" className="admin-header-action admin-home-action">
+            <ExternalLink size={17} aria-hidden="true" />
+            <span>View website</span>
+          </Link>
+          <button type="button" className="admin-header-action admin-logout-action" onClick={handleLogout}>
+            <LogOut size={17} aria-hidden="true" />
+            <span>Sign out</span>
+          </button>
         </div>
       </div>
 
@@ -396,12 +371,30 @@ export default function AdminDashboardPage() {
 
       <div className="card-grid six-col">
         {dashboardStats.map((item) => (
-          <div key={item.title} className="info-card compact">
-            <span className="tag">{item.count}</span>
-            <h3>{item.title}</h3>
+          <div key={item.title} className={`admin-metric-card metric-${item.color}`}>
+            <span className="admin-metric-icon"><item.Icon size={20} aria-hidden="true" /></span>
+            <strong>{item.count}</strong>
+            <span className="admin-metric-label">{item.title}</span>
           </div>
         ))}
       </div>
+
+      <section className="admin-chart-card" aria-labelledby="admin-chart-title">
+        <div className="admin-chart-heading">
+          <div>
+            <span className="admin-chart-eyebrow">Content at a glance</span>
+            <h2 id="admin-chart-title">Posts by section</h2>
+          </div>
+          <span className="admin-chart-total">
+            {dashboardStats.reduce((total, item) => total + item.count, 0)} total records
+          </span>
+        </div>
+        <div className="admin-chart" role="img" aria-label="Bar chart showing the number of records in each admin section">
+          <Suspense fallback={<div className="admin-chart-loading">Loading chart...</div>}>
+            <AdminContentChart data={chartData} />
+          </Suspense>
+        </div>
+      </section>
 
       {error && <div className="error-banner">{error}</div>}
       {success && <div className="success-banner">{success}</div>}

@@ -1,13 +1,6 @@
-import { useState } from 'react';
+import ContactInquiryForm from '../components/ContactInquiryForm';
 
 export default function ContactPage({ content }) {
-  const [submitted, setSubmitted] = useState(false);
-
-  const handleSubmit = (event) => {
-    event.preventDefault();
-    setSubmitted(true);
-  };
-
   return (
     <section className="section-block page-intro contact-page">
       <div className="section-heading center">
@@ -36,18 +29,7 @@ export default function ContactPage({ content }) {
           </div>
         </div>
 
-        <div className="contact-form panel-box">
-          <h3>{content.contact.formTitle}</h3>
-          <form onSubmit={handleSubmit}>
-            <input type="text" placeholder="Full name" aria-label="Full name" />
-            <input type="email" placeholder="Email" aria-label="Email" />
-            <textarea placeholder="Message" aria-label="Message" rows="5" />
-            <button type="submit" className="primary-btn full-width">
-              {content.contact.submit}
-            </button>
-            {submitted && <p className="success-note">Your message has been prepared and sent to the outreach team.</p>}
-          </form>
-        </div>
+        <ContactInquiryForm contact={content.contact} />
       </div>
 
       <div className="map-wrap panel-box">

@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import multer from 'multer';
 
 import { attachUploadedFile, attachUploadedFiles } from './uploadHelpers.js';
@@ -14,7 +15,7 @@ export const resolveUploadDirectory = () => {
     return path.resolve(configuredUploadDir);
   }
 
-  return path.resolve(process.cwd(), 'uploads');
+  return path.dirname(fileURLToPath(import.meta.url));
 };
 
 const rootUploadDirectory = resolveUploadDirectory();

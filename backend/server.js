@@ -13,7 +13,6 @@ import adminRoutes from "./routes/adminRoutes.js";
 import uploadRoutes from "./routes/uploadRoutes.js";
 import publicRoutes from "./routes/publicRoutes.js";
 import { seedDefaultAdmin } from "./controllers/adminController.js";
-import { migrateMediaSchema } from "./migrations/mediaSchema.js";
 import { resolveUploadDirectory } from "./uploads/uploadMiddleware.js";
 
 dotenv.config();
@@ -160,8 +159,8 @@ const startServer = async () => {
     console.log("Database connection established successfully.");
 
     await repairLegacyDatabaseSchema();
-    await migrateMediaSchema(sequelize);
-    await sequelize.sync({ force: false, alter: true });
+    // Avoid alter mode on MySQL: it can repeatedly add unique indexes during startup.
+    await sequelize.sync();
     await seedDefaultAdmin();
     console.log("Database models synchronized successfully.");
 

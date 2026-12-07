@@ -1,3 +1,4 @@
+import { HeartHandshake, Pencil, Save, Trash2 } from 'lucide-react';
 import { getAdminMediaPreview } from '../../utils/adminMedia';
 
 export default function ImpactAdminPage({ items = [], formData, setFormData, onSave, onEdit, onDelete, token, saving }) {
@@ -6,9 +7,10 @@ export default function ImpactAdminPage({ items = [], formData, setFormData, onS
 
   return (
     <div className="admin-panel panel-box">
-      <h3>Impact stories</h3>
+      <h3><span className="admin-panel-heading-icon"><HeartHandshake size={18} aria-hidden="true" /></span>Impact stories <span className="admin-post-count">{items.length} posts</span></h3>
 
       <div className="admin-list-block">
+        <div className="admin-list-heading"><span>Latest posts</span><span>{items.length} total</span></div>
         {items.length === 0 ? (
           <div className="empty-state">No impact stories found.</div>
         ) : (
@@ -30,8 +32,8 @@ export default function ImpactAdminPage({ items = [], formData, setFormData, onS
                   </div>
                 </div>
                 <div className="admin-item-actions">
-                  <button type="button" onClick={() => onEdit?.(impact)}>Edit</button>
-                  <button type="button" className="danger" onClick={() => onDelete?.(impact.id, token)}>Delete</button>
+                  <button type="button" className="admin-action-button edit-action" aria-label={`Edit ${impact.storyTitle || 'impact story'}`} title="Edit post" onClick={() => onEdit?.(impact)}><Pencil size={15} aria-hidden="true" /><span>Edit</span></button>
+                  <button type="button" className="admin-action-button delete-action" aria-label={`Delete ${impact.storyTitle || 'impact story'}`} title="Delete post" onClick={() => onDelete?.(impact.id, token)}><Trash2 size={15} aria-hidden="true" /><span>Delete</span></button>
                 </div>
               </div>
             );
@@ -39,6 +41,7 @@ export default function ImpactAdminPage({ items = [], formData, setFormData, onS
         )}
       </div>
 
+      <div className="admin-form-heading"><div><span className="admin-form-eyebrow">{isEditing ? 'Update existing content' : 'Create content'}</span><h4>{isEditing ? 'Edit impact story' : 'Add an impact story'}</h4></div></div>
       <div className="admin-form-grid">
         <input value={formData.storyTitle || ''} onChange={(e) => setFormData({ ...formData, storyTitle: e.target.value })} placeholder="Story title" />
         <input value={formData.beneficiaryOrCommunity || ''} onChange={(e) => setFormData({ ...formData, beneficiaryOrCommunity: e.target.value })} placeholder="Community or beneficiary" />
@@ -73,8 +76,8 @@ export default function ImpactAdminPage({ items = [], formData, setFormData, onS
         </div>
       )}
 
-      <button type="button" className="primary-btn" onClick={onSave} disabled={saving}>
-        {saving ? 'Saving...' : isEditing ? 'Update impact' : 'Save impact'}
+      <button type="button" className="primary-btn admin-save-button" onClick={onSave} disabled={saving}>
+        <Save size={17} aria-hidden="true" />{saving ? 'Saving...' : isEditing ? 'Update impact' : 'Save impact'}
       </button>
     </div>
   );

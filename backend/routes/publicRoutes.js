@@ -1,8 +1,7 @@
 import express from "express";
 import { getAllCertificates, getCertificateById } from "../controllers/certificateController.js";
 import {
-  getAllDigitalMemberIds,
-  getDigitalMemberIdById,
+  lookupPublicDigitalMemberId,
 } from "../controllers/digitalMemberIdController.js";
 import { getAllImpacts, getImpactById } from "../controllers/impactController.js";
 import { getAllPrograms, getProgramById } from "../controllers/programController.js";
@@ -24,7 +23,6 @@ router.get("/projects", getAllProjects);
 router.get("/projects/:id", getProjectById);
 router.get("/impacts", getAllImpacts);
 router.get("/impacts/:id", getImpactById);
-router.get("/digital-member-ids", getAllDigitalMemberIds);
-router.get("/digital-member-ids/:id", getDigitalMemberIdById);
+router.get("/digital-member-ids/lookup/:digitalIdNumber", lookupPublicDigitalMemberId);
 
 export default router;

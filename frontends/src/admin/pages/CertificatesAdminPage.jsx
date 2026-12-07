@@ -1,3 +1,4 @@
+import { BadgeCheck, Pencil, Save, Trash2 } from 'lucide-react';
 import { getAdminMediaPreview, normalizeMediaValues } from '../../utils/adminMedia';
 
 export default function CertificatesAdminPage({ items = [], formData, setFormData, onSave, onEdit, onDelete, token, saving }) {
@@ -25,9 +26,10 @@ export default function CertificatesAdminPage({ items = [], formData, setFormDat
 
   return (
     <div className="admin-panel panel-box">
-      <h3>Certificates</h3>
+      <h3><span className="admin-panel-heading-icon"><BadgeCheck size={18} aria-hidden="true" /></span>Certificates <span className="admin-post-count">{items.length} posts</span></h3>
 
       <div className="admin-list-block">
+        <div className="admin-list-heading"><span>Latest posts</span><span>{items.length} total</span></div>
         {items.length === 0 ? (
           <div className="empty-state">No certificates created yet.</div>
         ) : (
@@ -48,8 +50,8 @@ export default function CertificatesAdminPage({ items = [], formData, setFormDat
                   </div>
                 </div>
                 <div className="admin-item-actions">
-                  <button type="button" onClick={() => onEdit?.(certificate)}>Edit</button>
-                  <button type="button" className="danger" onClick={() => onDelete?.(certificate.id, token)}>Delete</button>
+                  <button type="button" className="admin-action-button edit-action" aria-label={`Edit ${certificate.organizationName || 'certificate'}`} title="Edit post" onClick={() => onEdit?.(certificate)}><Pencil size={15} aria-hidden="true" /><span>Edit</span></button>
+                  <button type="button" className="admin-action-button delete-action" aria-label={`Delete ${certificate.organizationName || 'certificate'}`} title="Delete post" onClick={() => onDelete?.(certificate.id, token)}><Trash2 size={15} aria-hidden="true" /><span>Delete</span></button>
                 </div>
               </div>
             );
@@ -57,6 +59,7 @@ export default function CertificatesAdminPage({ items = [], formData, setFormDat
         )}
       </div>
 
+      <div className="admin-form-heading"><div><span className="admin-form-eyebrow">{isEditing ? 'Update existing content' : 'Create content'}</span><h4>{isEditing ? 'Edit certificate' : 'Add a certificate'}</h4></div></div>
       <div className="admin-form-grid">
         <input value={formData.organizationName || ''} onChange={(e) => setFormData({ ...formData, organizationName: e.target.value })} placeholder="Organization name" />
         <input value={formData.registrationNumber || ''} onChange={(e) => setFormData({ ...formData, registrationNumber: e.target.value })} placeholder="Registration number" />
@@ -121,8 +124,8 @@ export default function CertificatesAdminPage({ items = [], formData, setFormDat
         </ul>
       )}
 
-      <button type="button" className="primary-btn" onClick={onSave} disabled={saving}>
-        {saving ? 'Saving...' : isEditing ? 'Update certificate' : 'Save certificate'}
+      <button type="button" className="primary-btn admin-save-button" onClick={onSave} disabled={saving}>
+        <Save size={17} aria-hidden="true" />{saving ? 'Saving...' : isEditing ? 'Update certificate' : 'Save certificate'}
       </button>
     </div>
   );

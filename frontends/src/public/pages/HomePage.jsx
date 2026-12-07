@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 
-import heroImage from '../../assets/hero.png';
 import {
   getCertificates,
   getImpacts,
@@ -10,6 +9,8 @@ import {
   getTeamMembers,
 } from '../../services/backendApi';
 import PublicMedia from '../components/PublicMedia';
+import DigitalIdLookup from '../components/DigitalIdLookup';
+import ContactInquiryForm from '../components/ContactInquiryForm';
 import { getPublicMediaItems } from '../../utils/publicMedia';
 
 const formatDate = (value) => {
@@ -18,6 +19,12 @@ const formatDate = (value) => {
   return Number.isNaN(date.getTime())
     ? String(value)
     : new Intl.DateTimeFormat(undefined, { dateStyle: 'medium' }).format(date);
+};
+
+const getList = (value) => (Array.isArray(value) ? value : []);
+const getDisplayList = (items, fallbackItems) => {
+  const liveItems = getList(items);
+  return liveItems.length > 0 ? liveItems : getList(fallbackItems);
 };
 
 function CardDetails({ items }) {
@@ -93,11 +100,11 @@ export default function HomePage({ content }) {
 
         if (!isMounted) return;
 
-        const nextPrograms = programsRes.data || [];
-        const nextProjects = projectsRes.data || [];
-        const nextImpacts = impactsRes.data || [];
-        const nextTeamMembers = teamRes.data || [];
-        const nextCertificates = certificatesRes.data || [];
+        const nextPrograms = getList(programsRes.data);
+        const nextProjects = getList(projectsRes.data);
+        const nextImpacts = getList(impactsRes.data);
+        const nextTeamMembers = getList(teamRes.data);
+        const nextCertificates = getList(certificatesRes.data);
 
         setPrograms(nextPrograms);
         setProjects(nextProjects);
@@ -112,7 +119,8 @@ export default function HomePage({ content }) {
           { label: content.nav.team, value: String(nextTeamMembers.length) },
           { label: content.nav.certificates, value: String(nextCertificates.length) },
         ]);
-      } catch {
+      } catch (error) {
+        console.error('Failed to load home page data:', error);
         if (isMounted) {
           setPrograms([]);
           setProjects([]);
@@ -156,12 +164,6 @@ export default function HomePage({ content }) {
           </div>
         </div>
 
-        <div className="hero-visual">
-          <div className="hero-image-frame">
-            <img src={heroImage} alt="Peace & Love Development Organization" />
-            <span className="hero-image-glow" aria-hidden="true" />
-          </div>
-        </div>
       </section>
 
       <section id="about" className="section-block">
@@ -201,7 +203,7 @@ export default function HomePage({ content }) {
           <h2>{content.nav.programs}</h2>
         </div>
         <div className="card-grid three-col">
-          {(programs.length > 0 ? programs : content.programs || []).slice(0, 6).map((program) => (
+          {getDisplayList(programs, content.programs).slice(0, 6).map((program) => (
             <div key={program.id || program.programName || program.title || program.name} className="info-card home-media-card home-showcase-card program-card">
               <div className="home-showcase-visual">
                 <PublicMedia record={program} title={program.programName || program.title || program.name || 'Program'} />
@@ -226,7 +228,7 @@ export default function HomePage({ content }) {
           <h2>{content.nav.projects}</h2>
         </div>
         <div className="card-grid three-col">
-          {(projects.length > 0 ? projects : content.projects || []).slice(0, 6).map((project) => (
+          {getDisplayList(projects, content.projects).slice(0, 6).map((project) => (
             <div key={project.id || project.projectName || project.title || project.name} className="info-card home-media-card home-showcase-card project-card">
               <div className="home-showcase-visual">
                 <PublicMedia record={project} title={project.projectName || project.title || project.name || 'Project'} />
@@ -257,7 +259,7 @@ export default function HomePage({ content }) {
           <p>{content.impact.intro}</p>
         </div>
         <div className="card-grid three-col">
-          {(impacts.length > 0 ? impacts : content.impacts || []).slice(0, 6).map((impact) => (
+          {getDisplayList(impacts, content.impacts).slice(0, 6).map((impact) => (
             <div key={impact.id || impact.storyTitle || impact.title || impact.name} className="info-card home-media-card home-showcase-card impact-card">
               <div className="home-showcase-visual">
                 <PublicMedia record={impact} title={impact.storyTitle || impact.title || impact.name || 'Impact story'} />
@@ -288,7 +290,7 @@ export default function HomePage({ content }) {
           <p>{content.team.intro}</p>
         </div>
         <div className="card-grid three-col">
-          {(teamMembers.length > 0 ? teamMembers : content.teamMembers || []).slice(0, 6).map((member) => {
+          {getDisplayList(teamMembers, content.teamMembers).slice(0, 6).map((member) => {
             const memberName = member.name || member.fullName || 'Team member';
             const memberPhone = member.phone || member.phoneNumber || member.phone_number || member.mobile;
             const memberPhoto = getPublicMediaItems(member).find((media) => media.kind === 'image');
@@ -296,7 +298,6 @@ export default function HomePage({ content }) {
             return (
               <div key={member.id || member.name || member.fullName} className="info-card home-media-card home-showcase-card team-card home-team-card">
                 <div className="home-showcase-visual home-showcase-team-visual">
-                  <span className="tag home-showcase-badge">Our team</span>
                   <div className="home-team-photo-frame">
                     {memberPhoto ? (
                       <img
@@ -311,10 +312,13 @@ export default function HomePage({ content }) {
                       </div>
                     )}
                   </div>
+                  <div className="home-team-identity">
+                    <span className="tag home-showcase-badge">Our team</span>
+                    <h3>{memberName}</h3>
+                    <p>{member.field || member.role || 'Team member'}</p>
+                  </div>
                 </div>
                 <div className="home-showcase-body">
-                  <h3>{memberName}</h3>
-                  <p>{member.field || member.role}</p>
                   {memberPhone && (
                     <p className="team-phone">
                       <a
@@ -346,7 +350,7 @@ export default function HomePage({ content }) {
           <p>{content.certificates.intro}</p>
         </div>
         <div className="card-grid three-col">
-          {(certificates.length > 0 ? certificates : content.certificateList || []).slice(0, 6).map((certificate) => (
+          {getDisplayList(certificates, content.certificateList).slice(0, 6).map((certificate) => (
             <div key={certificate.id || certificate.organizationName || certificate.title || certificate.name} className="info-card home-media-card certificate-card">
               <span className="tag">{certificate.legalStatus || certificate.type || 'Official'}</span>
               <PublicMedia record={certificate} title={certificate.organizationName || certificate.title || certificate.name || 'Certificate'} />
@@ -382,15 +386,7 @@ export default function HomePage({ content }) {
               <span>{content.contact.address}</span>
             </div>
           </div>
-          <div className="panel-box contact-form">
-            <h3>{content.contact.formTitle}</h3>
-            <form>
-              <input type="text" placeholder="Full name" />
-              <input type="email" placeholder="Email" />
-              <textarea rows="4" placeholder="Message" />
-              <button type="submit" className="primary-btn">{content.contact.submit}</button>
-            </form>
-          </div>
+          <ContactInquiryForm contact={content.contact} />
         </div>
       </section>
 
@@ -402,6 +398,8 @@ export default function HomePage({ content }) {
           <Link to="/donate" className="primary-btn">{content.home.primaryAction}</Link>
         </div>
       </section>
+
+      <DigitalIdLookup />
     </div>
   );
 }

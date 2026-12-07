@@ -11,7 +11,8 @@ export const getProjects = () => api.get('/public/projects');
 export const getImpacts = () => api.get('/public/impacts');
 export const getTeamMembers = () => api.get('/public/team-members');
 export const getCertificates = () => api.get('/public/certificates');
-export const getDigitalMemberIds = () => api.get('/public/digital-member-ids');
+export const getDigitalMemberIds = (token) => api.get('/digital-member-ids', getAuthHeaders(token));
+export const lookupDigitalMemberId = (digitalIdNumber) => api.get(`/public/digital-member-ids/lookup/${encodeURIComponent(digitalIdNumber)}`);
 
 export const loginAdmin = (payload) => api.post('/admin/login', payload);
 export const registerAdmin = (payload) => api.post('/admin/register', payload);

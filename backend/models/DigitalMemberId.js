@@ -30,27 +30,6 @@ class DigitalMemberId extends Model {
             this.setDataValue("photo", parseJsonValue(value));
           },
         },
-        photos: {
-          type: DataTypes.JSON,
-          allowNull: true,
-          set(value) {
-            this.setDataValue("photos", parseJsonValue(value));
-          },
-        },
-        video: {
-          type: DataTypes.JSON,
-          allowNull: true,
-          set(value) {
-            this.setDataValue("video", parseJsonValue(value));
-          },
-        },
-        file: {
-          type: DataTypes.JSON,
-          allowNull: true,
-          set(value) {
-            this.setDataValue("file", parseJsonValue(value));
-          },
-        },
         country: {
           type: DataTypes.STRING,
           allowNull: true,
@@ -87,14 +66,13 @@ class DigitalMemberId extends Model {
           type: DataTypes.STRING,
           allowNull: true,
         },
-        address: {
-          type: DataTypes.TEXT,
-          allowNull: true,
-        },
         status: {
           type: DataTypes.STRING,
           allowNull: false,
           defaultValue: "active",
+          validate: {
+            isIn: [["active", "inactive"]],
+          },
         },
       },
       {

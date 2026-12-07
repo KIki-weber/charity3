@@ -1,5 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 import { attachUploadedFiles, buildUploadPayload, getUploadUrl } from '../uploads/uploadHelpers.js';
 import { getUploadFieldLimit, resolveUploadDirectory } from '../uploads/uploadMiddleware.js';
@@ -68,6 +70,27 @@ test('resolveUploadDirectory uses the configured deployment upload path when pro
       delete process.env.UPLOADS_DIR;
     } else {
       process.env.UPLOADS_DIR = previousUploadDir;
+    }
+  }
+});
+
+test('resolveUploadDirectory defaults to the backend uploads directory regardless of the working directory', () => {
+  const previousUploadDir = process.env.UPLOADS_DIR;
+  const previousUploadDirectory = process.env.UPLOAD_DIRECTORY;
+  delete process.env.UPLOADS_DIR;
+  delete process.env.UPLOAD_DIRECTORY;
+
+  try {
+    assert.equal(
+      resolveUploadDirectory(),
+      path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'uploads')
+    );
+  } finally {
+    if (previousUploadDir !== undefined) {
+      process.env.UPLOADS_DIR = previousUploadDir;
+    }
+    if (previousUploadDirectory !== undefined) {
+      process.env.UPLOAD_DIRECTORY = previousUploadDirectory;
     }
   }
 });

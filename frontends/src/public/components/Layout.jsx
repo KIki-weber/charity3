@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { Moon, Sun } from 'lucide-react';
+import heroImage from '../../assets/hero.png';
 
 const navBase = [
   { key: 'home', labelKey: 'home', target: 'home' },
@@ -58,7 +59,7 @@ export function PublicLayout({ content, language, onLanguageChange, theme, onThe
       <header className="topbar">
         <div className="brand-wrap">
           <Link to="/" className="brand-mark" onClick={() => setMenuOpen(false)}>
-            <span className="brand-icon">P</span>
+            <img className="brand-icon" src={heroImage} alt="" />
             <div>
               <strong>Peace & Love</strong>
               <small>Development Organization</small>

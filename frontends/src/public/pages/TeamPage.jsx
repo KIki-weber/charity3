@@ -219,46 +219,47 @@ export default function TeamPage({ content = {} }) {
                   key={memberId}
                   className="info-card team-card"
                 >
-                  <div className="team-photo-frame">
-                    {images.length > 0 ? (
-                      <TeamPhoto
-                        memberName={memberName}
-                        image={images[0]}
-                        imageIndex={0}
-                      />
-                    ) : (
-                      <div className="avatar-circle team-avatar">
-                        {memberName.charAt(0).toUpperCase() || 'T'}
-                      </div>
-                    )}
+                  <div className="team-card-heading">
+                    <div className="team-photo-frame">
+                      {images.length > 0 ? (
+                        <TeamPhoto
+                          memberName={memberName}
+                          image={images[0]}
+                          imageIndex={0}
+                        />
+                      ) : (
+                        <div className="avatar-circle team-avatar">
+                          {memberName.charAt(0).toUpperCase() || 'T'}
+                        </div>
+                      )}
+                    </div>
+                    <div className="team-card-identity">
+                      <h3>{memberName}</h3>
+                      <p>{memberField}</p>
+                      {memberCountry && (
+                        <span className="team-card-country">{memberCountry}</span>
+                      )}
+                    </div>
                   </div>
 
-                  <h3>{memberName}</h3>
-
-                  <p>{memberField}</p>
-
-                  {(memberCountry || memberCity) && (
-                    <p className="team-location">
-                      {[memberCity, memberCountry]
-                        .filter(Boolean)
-                        .join(' • ')}
-                    </p>
+                  {(memberCity || years !== null && years !== undefined && years !== '' && Number.isFinite(Number(years))) && (
+                    <div className="team-card-facts">
+                      {memberCity && <span><strong>Location</strong>{memberCity}</span>}
+                      {years !== null &&
+                        years !== undefined &&
+                        years !== '' &&
+                        Number.isFinite(Number(years)) && (
+                          <span>
+                            <strong>Experience</strong>
+                            {Number(years)} {Number(years) === 1 ? 'year' : 'years'}
+                          </span>
+                        )}
+                    </div>
                   )}
-
-                  {years !== null &&
-                    years !== undefined &&
-                    years !== '' &&
-                    Number.isFinite(Number(years)) && (
-                      <p className="team-experience">
-                        {Number(years)}{' '}
-                        {Number(years) === 1 ? 'year' : 'years'} of
-                        experience
-                      </p>
-                    )}
 
                   {phone && (
                     <p className="team-phone">
-                      <a href={`tel:${phoneHref}`} className="inline-link">
+                      <a href={`tel:${phoneHref}`} className="inline-link team-phone-link">
                         {phone}
                       </a>
                     </p>

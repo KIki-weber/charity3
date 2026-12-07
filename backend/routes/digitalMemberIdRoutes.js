@@ -11,14 +11,11 @@ import { createFieldUpload } from "../uploads/uploadMiddleware.js";
 
 const router = express.Router();
 const digitalMemberUpload = createFieldUpload([
-  { name: "photo", maxCount: 1 },
-  { name: "photos", maxCount: 7 },
-  { name: "video", maxCount: 1 },
-  { name: "file", maxCount: 1 },
+  { name: "photo", maxCount: 1, mediaType: "image" },
 ], "digital-member-ids");
 
-router.get("/", getAllDigitalMemberIds);
-router.get("/:id", getDigitalMemberIdById);
+router.get("/", adminAuth, getAllDigitalMemberIds);
+router.get("/:id", adminAuth, getDigitalMemberIdById);
 router.post("/", adminAuth, ...digitalMemberUpload, createDigitalMemberId);
 router.put("/:id", adminAuth, ...digitalMemberUpload, updateDigitalMemberId);
 router.delete("/:id", adminAuth, deleteDigitalMemberId);

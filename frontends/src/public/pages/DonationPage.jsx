@@ -9,7 +9,7 @@ export default function DonationPage({ content }) {
       <div className="coming-soon-box panel-box">
         <h2>Coming soon</h2>
         <p>{content.donate.message}</p>
-        <a href="mailto:info@peaceandlove.org" className="primary-btn">
+        <a href="mailto:pldevelopmentorg@gmail.com" className="primary-btn">
           Contact for donation support
         </a>
       </div>
