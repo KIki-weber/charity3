@@ -12,6 +12,9 @@ import digitalMemberIdRoutes from "./routes/digitalMemberIdRoutes.js";
 import adminRoutes from "./routes/adminRoutes.js";
 import uploadRoutes from "./routes/uploadRoutes.js";
 import publicRoutes from "./routes/publicRoutes.js";
+import fundraisingRoutes from "./routes/fundraisingRoutes.js";
+import paymentRoutes from "./routes/paymentRoutes.js";
+import payoutRoutes from "./routes/payoutRoutes.js";
 import { seedDefaultAdmin } from "./controllers/adminController.js";
 import { resolveUploadDirectory } from "./uploads/uploadMiddleware.js";
 
@@ -129,6 +132,11 @@ const repairLegacyDatabaseSchema = async () => {
   await dropLegacyColumnIfExists("digital_member_ids", "companyLogo");
   await dropLegacyColumnIfExists("digital_member_ids", "qrCode");
   await dropLegacyColumnIfExists("digital_member_ids", "barcode");
+
+  const donationColumns = await queryInterface.describeTable("donations").catch(() => ({}));
+  if (donationColumns.donorEmail && !donationColumns.donorEmail.allowNull) {
+    await sequelize.query("ALTER TABLE `donations` MODIFY `donorEmail` VARCHAR(255) NULL;");
+  }
 };
 
 const uploadDirectory = resolveUploadDirectory();
@@ -144,6 +152,9 @@ app.get("/", (req, res) => {
 
 app.use("/api/uploads", uploadRoutes);
 app.use("/api/public", publicRoutes);
+app.use("/api/fundraising-challenges", fundraisingRoutes);
+app.use("/api/payments", paymentRoutes);
+app.use("/api/admin/payments/payouts", payoutRoutes);
 app.use("/api/team-members", teamMemberRoutes);
 app.use("/api/certificates", certificateRoutes);
 app.use("/api/admin", adminRoutes);

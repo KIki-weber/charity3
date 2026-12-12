@@ -2632,6 +2632,317 @@ section[id] {
   text-align: center;
 }
 
+.donation-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(18rem, 0.9fr);
+  gap: 1.5rem;
+  align-items: start;
+  margin-top: 1.5rem;
+}
+
+.donation-form,
+.challenge-submit-form,
+.donation-challenge-panel > .panel-box {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.donation-form h2,
+.challenge-submit-form h2,
+.donation-challenge-panel h2 {
+  margin: 0.25rem 0 0;
+}
+
+.donation-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  font-weight: 650;
+}
+
+.donation-field :is(input, select, textarea) {
+  width: 100%;
+  min-height: 2.8rem;
+  padding: 0.75rem 0.85rem;
+  border: 1px solid rgba(19, 69, 63, 0.18);
+  border-radius: 0.75rem;
+  background: #fff;
+  color: #1c2a2b;
+  font: inherit;
+}
+
+.donation-field textarea {
+  resize: vertical;
+}
+
+.donation-amount-options,
+.donation-receipt-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  padding: 0;
+  border: 0;
+}
+
+.donation-amount-options legend,
+.donation-receipt-options legend {
+  width: 100%;
+  margin-bottom: 0.7rem;
+  font-weight: 700;
+}
+
+.donation-amount-grid {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+  gap: 0.65rem;
+}
+
+.donation-amount,
+.donation-receipt-options label {
+  min-height: 2.8rem;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid rgba(13, 141, 125, 0.24);
+  border-radius: 0.8rem;
+  background: rgba(13, 141, 125, 0.04);
+  color: inherit;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.donation-amount.selected {
+  border-color: #0d8d7d;
+  background: rgba(13, 141, 125, 0.13);
+  color: #086c60;
+}
+
+.donation-receipt-options label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.donation-receipt-options input {
+  width: 1rem;
+  height: 1rem;
+  accent-color: #0d8d7d;
+}
+
+.donation-contact-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.donation-contact-grid .donation-field:last-child {
+  grid-column: 1 / -1;
+}
+
+.donation-submit {
+  align-self: flex-start;
+}
+
+.donation-security-note,
+.fundraiser-beneficiary,
+.fundraiser-amounts,
+.fundraising-contact {
+  margin: 0;
+  color: #667677;
+  font-size: 0.9rem;
+}
+
+.donation-challenge-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.fundraiser-card {
+  padding: 1rem 0;
+  border-top: 1px solid rgba(19, 69, 63, 0.12);
+}
+
+.fundraiser-card h3 {
+  margin: 0;
+}
+
+.fundraiser-progress {
+  height: 0.55rem;
+  overflow: hidden;
+  margin: 0.8rem 0 0.45rem;
+  border-radius: 999px;
+  background: rgba(13, 141, 125, 0.12);
+}
+
+.fundraiser-progress span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #0d8d7d;
+}
+
+.fundraiser-card .secondary-btn {
+  margin-top: 0.7rem;
+}
+
+.form-message {
+  margin: 0;
+  color: #17675c;
+}
+
+.form-message.error {
+  color: #a52c2c;
+}
+
+.receipt-page {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.branded-receipt {
+  padding: clamp(1.5rem, 5vw, 3rem);
+}
+
+.receipt-logo {
+  display: block;
+  max-width: 190px;
+  max-height: 90px;
+  object-fit: contain;
+  margin-bottom: 1rem;
+}
+
+.receipt-status {
+  padding: 0.9rem 1rem;
+  border-radius: 0.7rem;
+  background: rgba(13, 141, 125, 0.08);
+}
+
+.receipt-status.pending {
+  background: rgba(219, 155, 30, 0.12);
+}
+
+.receipt-details {
+  display: grid;
+  gap: 0;
+  margin: 1.5rem 0;
+}
+
+.receipt-details > div {
+  display: grid;
+  grid-template-columns: minmax(7rem, 0.7fr) 1.3fr;
+  gap: 1rem;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid rgba(19, 69, 63, 0.12);
+}
+
+.receipt-details dt {
+  font-weight: 700;
+}
+
+.receipt-details dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.receipt-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.fundraising-review-list {
+  display: grid;
+  gap: 1rem;
+}
+
+.fundraising-review-card h3 {
+  margin: 0;
+}
+
+.fundraising-review-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.fundraising-review-heading p {
+  margin: 0.4rem 0;
+}
+
+.fundraising-status {
+  flex: 0 0 auto;
+  padding: 0.35rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(13, 141, 125, 0.1);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.fundraising-status.status-pending_review {
+  background: rgba(219, 155, 30, 0.15);
+}
+
+.app-shell[data-theme="dark"] .donation-field :is(input, select, textarea) {
+  border-color: rgba(179, 210, 199, 0.22);
+  background: #1b3032;
+  color: #e4eeeb;
+}
+
+.app-shell[data-theme="dark"] .donation-amount,
+.app-shell[data-theme="dark"] .donation-receipt-options label {
+  border-color: rgba(131, 223, 201, 0.24);
+  background: rgba(75, 190, 166, 0.08);
+}
+
+.app-shell[data-theme="dark"] .donation-amount.selected {
+  background: rgba(75, 190, 166, 0.2);
+  color: #a8ead9;
+}
+
+.app-shell[data-theme="dark"] :is(.donation-security-note, .fundraiser-beneficiary, .fundraiser-amounts, .fundraising-contact) {
+  color: #bdcfca;
+}
+
+@media (max-width: 960px) {
+  .donation-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 620px) {
+  .donation-contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .donation-contact-grid .donation-field:last-child {
+    grid-column: auto;
+  }
+
+  .fundraising-review-heading {
+    flex-direction: column;
+  }
+}
+
+@media print {
+  .topbar,
+  .site-footer,
+  .receipt-actions {
+    display: none !important;
+  }
+
+  .app-shell,
+  .branded-receipt {
+    color: #1c2a2b !important;
+    background: #fff !important;
+    box-shadow: none !important;
+  }
+}
+
 @media (max-width: 960px) {
   .hero-section,
   .mission-grid,

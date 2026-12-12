@@ -12,6 +12,7 @@ import TeamPage from './public/pages/TeamPage';
 import CertificatesPage from './public/pages/CertificatesPage';
 import ContactPage from './public/pages/ContactPage';
 import DonationPage from './public/pages/DonationPage';
+import DonationReceiptPage from './public/pages/DonationReceiptPage';
 import AdminLoginPage from './admin/AdminLoginPage';
 import AdminDashboardPage from './admin/AdminDashboardPage';
 import './App.css';
@@ -51,6 +52,7 @@ function App() {
           <Route path="certificates" element={<CertificatesPage content={content} />} />
           <Route path="contact" element={<ContactPage content={content} />} />
           <Route path="donate" element={<DonationPage content={content} />} />
+          <Route path="receipt/:receiptToken" element={<DonationReceiptPage />} />
         </Route>
 
         <Route path="/admin" element={<AdminLoginPage content={content} />} />

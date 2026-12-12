@@ -120,7 +120,7 @@ export const siteContent = {
     },
     donate: {
       title: 'Donation',
-      message: 'Our donation portal is being prepared. We appreciate your support and partnership.'
+      message: 'Choose an amount to support our work or a community fundraiser.'
     }
   },
   am: {
@@ -242,7 +242,7 @@ export const siteContent = {
     },
     donate: {
       title: 'ለጋሽ',
-      message: 'የእገዛ መስመር አሁን እየተዘጋጀ ነው። ድጋፋችሁን እናመሰግናለን።'
+      message: 'ሥራችንን ወይም የማህበረሰብ የገንዘብ ማሰባሰቢያን ለመደገፍ መጠን ይምረጡ።'
     }
   },
   ti: {
@@ -364,7 +364,7 @@ export const siteContent = {
     },
     donate: {
       title: 'ውግባ',
-      message: 'የውግባ መረቡ ኣሁን እየተዘጋጀ ኣሎ። ውግባታችን እንዶሰምረን።'
+      message: 'ስራና ወይ ናይ ማሕበረሰብ ገንዘብ ምእካብ ንምድጋፍ መጠን ምረጹ።'
     }
   }
 };
@@ -481,6 +481,6 @@ siteContent.om = {
   },
   donate: {
     title: 'Deeggarsa',
-    message: 'Tajaajilli deeggarsaa qophaa’aa jira. Deeggarsaafi michummaa keessaniif galatoomaa.',
+    message: 'Hojii keenya yookaan deeggarsa hawaasaa deeggaruuf hamma filadhaa.',
   },
 };

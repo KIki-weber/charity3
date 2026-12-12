@@ -5,6 +5,7 @@ import {
   HeartHandshake,
   IdCard,
   Menu,
+  Send,
   UsersRound,
   X,
 } from 'lucide-react';
@@ -16,6 +17,8 @@ const adminNavItems = [
   { key: 'teamMembers', label: 'Team', Icon: UsersRound },
   { key: 'certificates', label: 'Certificates', Icon: BadgeCheck },
   { key: 'digitalIds', label: 'Digital IDs', Icon: IdCard },
+  { key: 'fundraising', label: 'Fundraisers', Icon: HeartHandshake },
+  { key: 'payouts', label: 'Payouts', Icon: Send },
 ];
 
 export default function AdminNavigation({ activeSection, onChange, menuOpen = false, onToggleMenu }) {

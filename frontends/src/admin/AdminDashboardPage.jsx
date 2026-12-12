@@ -17,6 +17,8 @@ import ImpactAdminPage from './pages/ImpactAdminPage';
 import TeamAdminPage from './pages/TeamAdminPage';
 import CertificatesAdminPage from './pages/CertificatesAdminPage';
 import DigitalMemberIdsAdminPage from './pages/DigitalMemberIdsAdminPage';
+import FundraisingAdminPage from './pages/FundraisingAdminPage';
+import PayoutAdminPage from './pages/PayoutAdminPage';
 import { hasFileSelection, toMultipartFormData } from '../utils/multipartFormData';
 import {
   createCertificate,
@@ -334,6 +336,8 @@ export default function AdminDashboardPage() {
         saving={saving}
       />
     ),
+    fundraising: <FundraisingAdminPage token={token} />,
+    payouts: <PayoutAdminPage token={token} />,
   };
 
   if (loading) {

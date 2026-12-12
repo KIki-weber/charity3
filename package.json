@@ -1,0 +1,5 @@
+{
+  "dependencies": {
+    "santimpay-wallet-sdk": "file:../../Downloads/charity members/UpdatedSDK"
+  }
+}
