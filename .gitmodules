@@ -1,0 +1,3 @@
+[submodule "UpdatedSDK"]
+	path = UpdatedSDK
+	url = https://github.com/Santimpay/santimpay-nodejs-sdk.git

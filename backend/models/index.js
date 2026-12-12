@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import dotenv from "dotenv";
 import { Sequelize } from "sequelize";
 
@@ -33,7 +33,14 @@ const dbUser = process.env.DB_USER || process.env["DB-USER"] || "root";
 const dbPassword = process.env.DB_PASSWORD || "";
 const dbName = process.env.DB_NAME || process.env.DB_NNAME || "charity";
 const dbPort = Number(process.env.DB_PORT || 3306);
-const serverPublicKeyPath = process.env.MYSQL_SERVER_PUBLIC_KEY_PATH;
+const defaultServerPublicKeyPath = "/var/lib/mysql/public_key.pem";
+const serverPublicKeyPath =
+  process.env.MYSQL_SERVER_PUBLIC_KEY_PATH ||
+  (
+    process.env.NODE_ENV === "production" || existsSync(defaultServerPublicKeyPath)
+      ? defaultServerPublicKeyPath
+      : null
+  );
 
 const mysqlOptions = {
   host: dbHost,
