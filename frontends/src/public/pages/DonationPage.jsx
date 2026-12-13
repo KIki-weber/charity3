@@ -10,9 +10,6 @@ export default function DonationPage({ content }) {
   const [projects, setProjects] = useState([]);
   const [loadingChallenges, setLoadingChallenges] = useState(true);
   const [challengeError, setChallengeError] = useState('');
-  const [paymentMethods, setPaymentMethods] = useState(['Telebirr']);
-  const [paymentMode, setPaymentMode] = useState('checkout');
-  const [paymentMethod, setPaymentMethod] = useState('Telebirr');
   const [selectedAmount, setSelectedAmount] = useState('250');
   const [customAmount, setCustomAmount] = useState('');
   const [supportTarget, setSupportTarget] = useState('organization');
@@ -38,18 +35,12 @@ export default function DonationPage({ content }) {
       api.get('/fundraising-challenges'),
       api.get('/public/programs'),
       api.get('/public/projects'),
-      api.get('/payments/methods'),
     ])
-      .then(([challengeResponse, programResponse, projectResponse, methodResponse]) => {
+      .then(([challengeResponse, programResponse, projectResponse]) => {
         if (!active) return;
         setChallenges(challengeResponse.data);
         setPrograms(programResponse.data.filter((item) => item.status === 'active'));
         setProjects(projectResponse.data.filter((item) => item.status === 'active'));
-        const methods = methodResponse.data.directPaymentMethods || [];
-        if (methods.length) {
-          setPaymentMethods(methods);
-          setPaymentMethod((current) => methods.includes(current) ? current : methods[0]);
-        }
       })
       .catch(() => {
         if (active) setChallengeError('Donation destinations could not be loaded. Please try again later.');
@@ -86,14 +77,8 @@ export default function DonationPage({ content }) {
         donorPhone: donor.phone,
         receiptChannels,
         supportTarget,
-        paymentMode,
-        ...(paymentMode === 'direct' ? { paymentMethod } : {}),
       });
-      if (data.paymentMode === 'direct') {
-        window.location.assign(`/receipt/${data.receiptToken}`);
-      } else {
-        window.location.assign(data.checkoutUrl);
-      }
+      window.location.assign(data.checkoutUrl);
     } catch (error) {
       const responseMessage = error.response?.data?.message;
       const fallbackMessage = error.response
@@ -198,38 +183,10 @@ export default function DonationPage({ content }) {
               </button>
             </div>
           </fieldset>
-          <fieldset className="donation-receipt-options">
-            <legend>Payment method</legend>
-            <label>
-              <input
-                type="radio"
-                name="paymentMode"
-                value="checkout"
-                checked={paymentMode === 'checkout'}
-                onChange={() => setPaymentMode('checkout')}
-              />
-              Secure hosted checkout
-            </label>
-            <label>
-              <input
-                type="radio"
-                name="paymentMode"
-                value="direct"
-                checked={paymentMode === 'direct'}
-                onChange={() => setPaymentMode('direct')}
-              />
-              Request payment on my phone
-            </label>
-          </fieldset>
-          {paymentMode === 'direct' && (
-            <label className="donation-field">
-              Wallet payment provider
-              <select value={paymentMethod} onChange={(event) => setPaymentMethod(event.target.value)} required>
-                {paymentMethods.map((method) => <option key={method} value={method}>{method}</option>)}
-              </select>
-              <span>Approve the request on your phone. The receipt is marked paid only after SantimPay confirms it.</span>
-            </label>
-          )}
+          <div className="donation-receipt-options">
+            <strong>Secure SantimPay checkout</strong>
+            <p>Choose an available wallet, bank, or card on SantimPay's checkout page. International card availability depends on your merchant account.</p>
+          </div>
           {selectedAmount === 'custom' && (
             <label className="donation-field">
               Custom amount (ETB)
@@ -251,18 +208,18 @@ export default function DonationPage({ content }) {
               <input name="name" autoComplete="name" value={donor.name} onChange={updateDonor} required maxLength="120" />
             </label>
             <label className="donation-field">
-              Phone (required for direct payment or WhatsApp receipt)
+              Phone (international format; required for WhatsApp receipt)
               <input
                 name="phone"
                 type="tel"
                 autoComplete="tel"
                 placeholder="+251901302252"
-                pattern="\+251[0-9]{9}"
-                maxLength="13"
-                title="Use +251 followed by nine digits."
+                pattern="\+[1-9][0-9]{7,14}"
+                maxLength="16"
+                title="Use an international phone number, such as +251901302252."
                 value={donor.phone}
                 onChange={updateDonor}
-                required={paymentMode === 'direct' || receiptChannels.includes('whatsapp')}
+                required={receiptChannels.includes('whatsapp')}
               />
             </label>
           </div>
@@ -285,9 +242,7 @@ export default function DonationPage({ content }) {
           <button className="primary-btn donation-submit" type="submit" disabled={checkoutLoading}>
             {checkoutLoading
               ? 'Sending payment request...'
-              : paymentMode === 'direct'
-                ? 'Request payment on phone'
-                : 'Continue to secure payment'}
+              : 'Continue to secure payment'}
           </button>
           <p className="donation-security-note">Your payment is confirmed only after the payment provider verifies it.</p>
         </form>

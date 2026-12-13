@@ -21,7 +21,7 @@
     "jsonwebtoken": "^9.0.3",
     "multer": "^2.4.0",
     "mysql": "^2.18.1",
-    "santimpay-wallet-sdk": "file:../UpdatedSDK",
+    "santimpay-wallet-sdk": "file:vendor/UpdatedSDK",
     "sequelize": "^6.37.8"
   }
 }

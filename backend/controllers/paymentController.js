@@ -8,19 +8,11 @@ import {
   amountsMatch,
   isValidEmail,
   isValidOptionalEmail,
+  isValidPhone,
   isValidSantimPayPhone,
   normalizeProviderStatus,
   toMinorUnits,
 } from "../utils/paymentUtils.js";
-
-const getDirectPaymentMethods = () =>
-  (process.env.SANTIMPAY_DIRECT_PAYMENT_METHODS || "Telebirr")
-    .split(",")
-    .map((method) => method.trim())
-    .filter(Boolean);
-
-export const getPaymentMethods = (req, res) =>
-  res.status(200).json({ directPaymentMethods: getDirectPaymentMethods() });
 
 const getCheckoutConfigurationError = (channels) => {
   if (!process.env.PUBLIC_API_URL || !process.env.PUBLIC_SITE_URL) {
@@ -53,26 +45,21 @@ export const createDonationCheckout = async (req, res) => {
     donorPhone,
     receiptChannels,
     supportTarget = "organization",
-    paymentMode = "checkout",
-    paymentMethod,
   } = req.body;
   const amountMinorUnits = toMinorUnits(amount);
-  const directPaymentMethods = getDirectPaymentMethods();
   const channels = Array.isArray(receiptChannels)
     ? [...new Set(receiptChannels.filter((channel) => ["email", "whatsapp"].includes(channel)))]
     : [];
 
   if (
-    !["checkout", "direct"].includes(paymentMode) ||
     amountMinorUnits === null ||
     typeof donorName !== "string" || !donorName.trim() || donorName.trim().length > 120 ||
     !isValidOptionalEmail(donorEmail) ||
-    (donorPhone && !isValidSantimPayPhone(donorPhone)) ||
-    (paymentMode === "direct" && (!isValidSantimPayPhone(donorPhone) || !directPaymentMethods.includes(paymentMethod))) ||
+    (donorPhone && !isValidPhone(donorPhone)) ||
     (channels.includes("whatsapp") && !isValidSantimPayPhone(donorPhone)) ||
     (channels.includes("email") && !isValidEmail(donorEmail))
   ) {
-    return res.status(400).json({ message: "Enter a valid donation amount and name. A valid +251 phone number is required for direct payments or WhatsApp receipts." });
+    return res.status(400).json({ message: "Enter a valid donation amount and name. If provided, the phone number must be international format; WhatsApp receipts require a valid +251 number." });
   }
 
   const configurationError = getCheckoutConfigurationError(channels);
@@ -129,8 +116,8 @@ export const createDonationCheckout = async (req, res) => {
       designationType,
       designationId,
       designationName,
-      paymentMode,
-      paymentMethod: paymentMode === "direct" ? paymentMethod : null,
+      paymentMode: "checkout",
+      paymentMethod: null,
     });
 
     const publicApiUrl = process.env.PUBLIC_API_URL.replace(/\/+$/, "");
@@ -138,28 +125,6 @@ export const createDonationCheckout = async (req, res) => {
     const notifyUrl = `${publicApiUrl}/api/payments/santimpay/callback`;
 
     try {
-      if (paymentMode === "direct") {
-        const providerResponse = await createSantimpaySdk().directPayment(
-          donation.paymentReference,
-          Number(donation.amount),
-          reason,
-          notifyUrl,
-          donation.donorPhone,
-          paymentMethod
-        );
-        const providerStatus = normalizeProviderStatus(providerResponse);
-        if (providerStatus) {
-          await applyVerifiedStatus(donation.id, providerResponse, providerStatus);
-        }
-        return res.status(201).json({
-          donationId: donation.id,
-          receiptToken: donation.receiptToken,
-          paymentMode,
-          paymentMethod,
-          message: "Payment request sent. Approve it on your phone, then check the receipt page for confirmation.",
-        });
-      }
-
       const publicSiteUrl = process.env.PUBLIC_SITE_URL.replace(/\/+$/, "");
       const checkoutUrl = await createSantimpaySdk().generatePaymentUrl(
         donation.paymentReference,
